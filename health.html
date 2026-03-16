@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Health & Wellness – DigitalCreative</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #00C9A7; --teal-dark: #00897B; --teal-light: #E0F7F4;
+    --coral: #FF4D4D; --yellow: #FFD600; --navy: #0D1B2A;
+    --white: #FFFDF7; --ink: #1A1A2E;
+    --font-display: 'Fraunces', serif; --font-body: 'Plus Jakarta Sans', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--white); color: var(--ink); font-family: var(--font-body); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem; background: var(--navy); border-bottom: 3px solid var(--teal);
+  }
+  .logo { font-family: var(--font-display); font-size: 1.6rem; font-weight: 900; color: var(--white); text-decoration: none; }
+  .logo span { color: var(--yellow); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: #ccc; text-decoration: none; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--teal); }
+  .nav-back { background: var(--teal); color: var(--white); border: none; padding: 0.6rem 1.4rem; border-radius: 50px; font-weight: 700; font-family: var(--font-body); font-size: 0.9rem; cursor: pointer; text-decoration: none; transition: transform 0.2s; }
+  .nav-back:hover { transform: scale(1.05); background: var(--teal-dark); }
+
+  /* HERO */
+  .hero {
+    min-height: 90vh; padding-top: 80px;
+    display: flex; align-items: center;
+    background: linear-gradient(135deg, #004D40 0%, #00695C 50%, #00897B 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 70% 50%, rgba(0,201,167,0.3) 0%, transparent 60%);
+  }
+  .leaf { position: absolute; font-size: 4rem; opacity: 0.15; animation: sway 4s ease-in-out infinite; }
+  .leaf-1 { top: 10%; right: 5%; animation-delay: 0s; }
+  .leaf-2 { bottom: 20%; right: 15%; font-size: 6rem; animation-delay: 1.5s; }
+  .leaf-3 { top: 30%; right: 30%; font-size: 3rem; animation-delay: 3s; }
+  @keyframes sway { 0%,100%{transform:rotate(-5deg)} 50%{transform:rotate(5deg)} }
+
+  .hero-inner { max-width: 1200px; margin: 0 auto; padding: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; z-index: 1; width: 100%; }
+  .hero-text { z-index: 1; }
+  .hero-badge { display: inline-block; background: var(--teal); color: var(--white); font-size: 0.78rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 0.4rem 1rem; border-radius: 50px; margin-bottom: 1.5rem; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 900; line-height: 1.05; color: var(--white); }
+  .hero h1 em { color: var(--teal); font-style: italic; }
+  .hero p { color: rgba(255,255,255,0.8); font-size: 1.1rem; line-height: 1.7; margin: 1.5rem 0; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-teal { background: var(--teal); color: var(--white); padding: 1rem 2rem; border-radius: 50px; font-weight: 700; text-decoration: none; transition: transform 0.2s; box-shadow: 0 4px 20px rgba(0,201,167,0.4); }
+  .btn-teal:hover { transform: translateY(-3px); }
+  .btn-outline { border: 2px solid rgba(255,255,255,0.4); color: var(--white); padding: 1rem 2rem; border-radius: 50px; font-weight: 700; text-decoration: none; transition: border-color 0.2s; }
+  .btn-outline:hover { border-color: var(--teal); }
+  .hero-cards { display: flex; flex-direction: column; gap: 1rem; z-index: 1; }
+  .mini-card { background: rgba(255,255,255,0.12); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); border-radius: 16px; padding: 1.2rem 1.5rem; display: flex; align-items: center; gap: 1rem; }
+  .mini-icon { font-size: 2rem; }
+  .mini-card h4 { color: var(--white); font-weight: 700; font-size: 0.95rem; }
+  .mini-card p { color: rgba(255,255,255,0.7); font-size: 0.8rem; }
+
+  /* PRODUCTS */
+  section { padding: 5rem 3rem; }
+  .max-w { max-width: 1200px; margin: 0 auto; }
+  .section-label { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--teal-dark); margin-bottom: 0.8rem; }
+  .section-title { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 900; line-height: 1.1; }
+
+  .sub-cats { background: var(--teal-light); }
+  .sub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .sub-card { background: var(--white); border-radius: 16px; padding: 2rem; text-align: center; border: 2px solid transparent; transition: border-color 0.2s, transform 0.2s; cursor: pointer; }
+  .sub-card:hover { border-color: var(--teal); transform: translateY(-4px); }
+  .sub-card .emoji { font-size: 2.5rem; margin-bottom: 0.8rem; display: block; }
+  .sub-card h4 { font-weight: 700; margin-bottom: 0.3rem; }
+  .sub-card p { font-size: 0.85rem; color: #666; }
+
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .prod-card { background: var(--white); border-radius: 20px; overflow: hidden; border: 2px solid #eee; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
+  .prod-card:hover { border-color: var(--teal); transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,201,167,0.15); }
+  .prod-thumb { height: 180px; display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+  .prod-body { padding: 1.5rem; }
+  .prod-tag { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; background: var(--teal-light); color: var(--teal-dark); padding: 0.25rem 0.7rem; border-radius: 50px; margin-bottom: 0.7rem; }
+  .prod-body h4 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .prod-body p { font-size: 0.85rem; color: #666; line-height: 1.5; }
+  .prod-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 1.2rem; }
+  .price { font-family: var(--font-display); font-size: 1.4rem; font-weight: 900; color: var(--teal-dark); }
+  .buy-btn { background: var(--teal); color: var(--white); padding: 0.5rem 1.2rem; border-radius: 50px; font-size: 0.85rem; font-weight: 700; border: none; cursor: pointer; transition: background 0.2s; }
+  .buy-btn:hover { background: var(--teal-dark); }
+
+  /* CTA */
+  .cta { background: linear-gradient(135deg, var(--teal) 0%, #004D40 100%); text-align: center; padding: 5rem 3rem; }
+  .cta h2 { font-family: var(--font-display); font-size: clamp(2rem,4vw,3rem); color: var(--white); font-weight: 900; }
+  .cta p { color: rgba(255,255,255,0.85); margin: 1rem auto 2rem; max-width: 500px; }
+  .btn-white { background: var(--white); color: var(--ink); padding: 1rem 2.5rem; border-radius: 50px; font-weight: 700; text-decoration: none; display: inline-block; transition: transform 0.2s; }
+  .btn-white:hover { transform: translateY(-3px); }
+
+  footer { background: var(--ink); padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  footer .logo { font-size: 1.2rem; }
+  footer p { color: #666; font-size: 0.85rem; }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { color: #666; text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--teal); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; } .nav-links { display: none; }
+    .hero-inner { grid-template-columns: 1fr; gap: 2rem; padding: 2rem 1.5rem; }
+    section { padding: 3rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">Digital<span>Creative</span></a>
+  <ul class="nav-links">
+    <li><a href="health.html" class="active">Health</a></li>
+    <li><a href="english.html">English</a></li>
+    <li><a href="planners.html">Planners</a></li>
+    <li><a href="ebooks.html">eBooks</a></li>
+    <li><a href="courses.html">Courses</a></li>
+  </ul>
+  <a href="index.html" class="nav-back">← All Categories</a>
+</nav>
+
+<section class="hero">
+  <div class="leaf leaf-1">🌿</div>
+  <div class="leaf leaf-2">🍃</div>
+  <div class="leaf leaf-3">🌱</div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <span class="hero-badge">🌿 Health & Wellness</span>
+      <h1>Live Better,<br>Feel <em>Amazing</em></h1>
+      <p>Practical digital tools to help you build healthy habits, track your progress, and nourish your mind and body.</p>
+      <div class="hero-btns">
+        <a href="#products" class="btn-teal">Shop Wellness Products</a>
+        <a href="#categories" class="btn-outline">Browse Categories</a>
+      </div>
+    </div>
+    <div class="hero-cards">
+      <div class="mini-card">
+        <span class="mini-icon">🧘</span>
+        <div><h4>Mindfulness Guides</h4><p>Daily practices for mental clarity</p></div>
+      </div>
+      <div class="mini-card">
+        <span class="mini-icon">🥗</span>
+        <div><h4>Nutrition Planners</h4><p>Easy meal plans & grocery lists</p></div>
+      </div>
+      <div class="mini-card">
+        <span class="mini-icon">💪</span>
+        <div><h4>Fitness Trackers</h4><p>Stay on top of your workout goals</p></div>
+      </div>
+      <div class="mini-card">
+        <span class="mini-icon">😴</span>
+        <div><h4>Sleep & Recovery</h4><p>Rest smarter, wake up refreshed</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sub-cats" id="categories">
+  <div class="max-w">
+    <span class="section-label">Browse by Topic</span>
+    <h2 class="section-title">What Are You Working On?</h2>
+    <div class="sub-grid">
+      <div class="sub-card"><span class="emoji">🧠</span><h4>Mental Health</h4><p>Journals, affirmations & self-care tools</p></div>
+      <div class="sub-card"><span class="emoji">🥗</span><h4>Nutrition</h4><p>Meal plans, trackers & recipe guides</p></div>
+      <div class="sub-card"><span class="emoji">🏃</span><h4>Fitness</h4><p>Workout plans & habit trackers</p></div>
+      <div class="sub-card"><span class="emoji">😴</span><h4>Sleep</h4><p>Better sleep routines & logs</p></div>
+      <div class="sub-card"><span class="emoji">🌸</span><h4>Self-Care</h4><p>Routines, rituals & wellness plans</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="products" style="background:#fff;">
+  <div class="max-w">
+    <span class="section-label">Featured Products</span>
+    <h2 class="section-title">Best-Selling Wellness Tools</h2>
+    <div class="products-grid">
+      <div class="prod-card">
+        <div class="prod-thumb" style="background:#E0F7F4;">🧘</div>
+        <div class="prod-body">
+          <span class="prod-tag">Mindfulness</span>
+          <h4>30-Day Mindfulness Journal</h4>
+          <p>Daily prompts to reduce stress and build a consistent mindfulness practice.</p>
+          <div class="prod-footer"><span class="price">$9.99</span><button class="buy-btn" onclick="DC.addItem({id:'h1',name:'30-Day Mindfulness Journal',emoji:'🧘',category:'Health · Mindfulness',price:9.99})">Add to Cart 🛒</button></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-thumb" style="background:#F1F8E9;">🥗</div>
+        <div class="prod-body">
+          <span class="prod-tag">Nutrition</span>
+          <h4>Weekly Meal Planner Kit</h4>
+          <p>Customisable meal plans with grocery lists and calorie tracking pages.</p>
+          <div class="prod-footer"><span class="price">$7.99</span><button class="buy-btn" onclick="DC.addItem({id:'h2',name:'Weekly Meal Planner Kit',emoji:'🥗',category:'Health · Nutrition',price:7.99})">Add to Cart 🛒</button></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-thumb" style="background:#FFF3E0;">💪</div>
+        <div class="prod-body">
+          <span class="prod-tag">Fitness</span>
+          <h4>90-Day Fitness Tracker</h4>
+          <p>Track workouts, water intake, and progress with this comprehensive planner.</p>
+          <div class="prod-footer"><span class="price">$11.99</span><button class="buy-btn" onclick="DC.addItem({id:'h3',name:'90-Day Fitness Tracker',emoji:'💪',category:'Health · Fitness',price:11.99})">Add to Cart 🛒</button></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-thumb" style="background:#EDE7F6;">😴</div>
+        <div class="prod-body">
+          <span class="prod-tag">Sleep</span>
+          <h4>Better Sleep Habit Guide</h4>
+          <p>Science-backed techniques and a sleep diary to improve your rest quality.</p>
+          <div class="prod-footer"><span class="price">$6.99</span><button class="buy-btn" onclick="DC.addItem({id:'h4',name:'Better Sleep Habit Guide',emoji:'😴',category:'Health · Sleep',price:6.99})">Add to Cart 🛒</button></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-thumb" style="background:#FCE4EC;">🌸</div>
+        <div class="prod-body">
+          <span class="prod-tag">Self-Care</span>
+          <h4>Ultimate Self-Care Planner</h4>
+          <p>Weekly self-care rituals, mood tracker, and gratitude log all in one.</p>
+          <div class="prod-footer"><span class="price">$12.99</span><button class="buy-btn" onclick="DC.addItem({id:'h5',name:'Ultimate Self-Care Planner',emoji:'🌸',category:'Health · Self-Care',price:12.99})">Add to Cart 🛒</button></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-thumb" style="background:#E8F5E9;">🌿</div>
+        <div class="prod-body">
+          <span class="prod-tag">Bundle</span>
+          <h4>Complete Wellness Bundle</h4>
+          <p>Get all 5 wellness products at a massive discount — everything you need!</p>
+          <div class="prod-footer"><span class="price">$34.99</span><button class="buy-btn" onclick="DC.addItem({id:'h6',name:'Complete Wellness Bundle',emoji:'🌿',category:'Health · Bundle',price:34.99})">Add to Cart 🛒</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Start Your Wellness Journey Today 🌿</h2>
+  <p>Instant download. Use on any device. Start feeling better right away.</p>
+  <a href="#products" class="btn-white">Shop All Wellness Products →</a>
+</section>
+
+<footer>
+  <a href="index.html" class="logo">Digital<span>Creative</span></a>
+  <p>© 2025 DigitalCreative. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="english.html">English</a>
+    <a href="planners.html">Planners</a>
+    <a href="ebooks.html">eBooks</a>
+    <a href="courses.html">Courses</a>
+  </div>
+</footer>
+<script src="cart.js"></script>
+</body>
+</html>
